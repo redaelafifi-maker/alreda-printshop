@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon.svg">
+<title>طباعة الرضا</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;background:#f1f5f4;color:#10231f;font-size:20px}
+header{background:#0f766e;color:#fff;padding:14px 16px;position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:22px}
+header small{opacity:.85;font-size:14px}
+main{padding:12px;max-width:560px;margin:auto;padding-bottom:96px}
+.card{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px #0002}
+h2{margin:0 0 10px;font-size:20px}
+label{display:block;font-size:16px;color:#46635d;margin:8px 0 4px}
+input[type=number],input[type=text],input[type=url]{width:100%;font-size:24px;padding:12px;border:2px solid #cbd9d6;border-radius:12px;background:#fff;text-align:center;direction:ltr}
+input.txt{direction:rtl}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;font-size:20px;padding:16px 4px;border:2px solid #cbd9d6;background:#fff;border-radius:12px;font-family:inherit}
+.seg button.on{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700}
+.seg button.col.on{background:#be185d;border-color:#be185d}
+.stepper{display:flex;gap:8px;align-items:center}
+.stepper button{width:64px;height:60px;font-size:30px;border:0;border-radius:12px;background:#d7ece8;color:#0f766e;font-family:inherit}
+.stepper input{flex:1}
+.total{background:#0f766e;color:#fff;text-align:center;border-radius:16px;padding:14px;margin:12px 0}
+.total .n{font-size:46px;font-weight:800;line-height:1.1}
+.total .d{font-size:15px;opacity:.9}
+.btn{display:block;width:100%;font-size:22px;padding:18px;border:0;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;margin-top:10px}
+.btn.alt{background:#1d4ed8}.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
+.btn[disabled]{opacity:.5}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #cbd9d6;padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:15px;font-family:inherit;color:#46635d}
+nav button b{display:block;font-size:24px;font-weight:400}
+nav button.on{color:#0f766e;font-weight:700}
+section{display:none}section.on{display:block}
+.row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #e5eeec;font-size:18px}
+.row:last-child{border:0}
+.row .t{color:#46635d;font-size:15px}
+.row .a{font-weight:700}
+.big{font-size:38px;font-weight:800;text-align:center;color:#0f766e}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol{padding-inline-start:26px;line-height:1.9;margin:0}
+.note{font-size:14px;color:#6b7f7a;margin-top:6px}
+.toast{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);background:#10231f;color:#fff;padding:12px 20px;border-radius:30px;font-size:18px;display:none;z-index:9}
+</style>
+</head>
+<body>
+<header><h1 id="hname">طباعة الرضا</h1><small>حاسبة النسخ ويومية الطباعة</small></header>
+<main>
+
+<section id="p-calc" class="on">
+ <div class="card">
+  <label>عدد الصفحات</label>
+  <div class="stepper"><button data-s="pages" data-d="-1">−</button><input type="number" id="pages" inputmode="numeric" min="1" value="1"><button data-s="pages" data-d="1">+</button></div>
+  <label>النوع</label>
+  <div class="seg" id="segColor"><button data-v="bw" class="on">أبيض وأسود</button><button data-v="col" class="col">ملوّن</button></div>
+  <label>الوجه</label>
+  <div class="seg" id="segSide"><button data-v="1" class="on">وجه واحد</button><button data-v="2">وجهين</button></div>
+  <label>عدد النسخ</label>
+  <div class="stepper"><button data-s="qty" data-d="-1">−</button><input type="number" id="qty" inputmode="numeric" min="1" value="1"><button data-s="qty" data-d="1">+</button></div>
+ </div>
+ <div class="total"><div class="d" id="calcDesc"></div><div class="n" id="calcTotal">0 ج</div></div>
+ <button class="btn" id="confirmJob">✔ تأكيد وحفظ في اليومية</button>
+ <button class="btn gray" id="resetCalc">مسح الحاسبة</button>
+</section>
+
+<section id="p-act">
+ <div class="card">
+  <h2>سكان</h2>
+  <a class="btn alt" id="scanBtn" href="#" target="_blank" rel="noopener">فتح صفحة السكان في الطابعة</a>
+  <div class="note" id="scanNote"></div>
+  <div class="note">الموبايل لازم يكون على نفس واي فاي المحل. التطبيق مش بيشغّل الطابعة، بس بيفتح صفحتها.</div>
+ </div>
+ <div class="card">
+  <h2>الطباعة من واتساب</h2>
+  <ol>
+   <li>افتح الملف في واتساب (PDF أو صورة)</li>
+   <li>اضغط على الملف عشان يفتح</li>
+   <li>دوس ⋮ فوق &gt; مشاركة أو طباعة</li>
+   <li>اختار <b>Mopria</b> أو اسم الطابعة</li>
+   <li>حدد النسخ والألوان &gt; اطبع</li>
+   <li>ارجع هنا واحسب السعر واحفظه</li>
+  </ol>
+ </div>
+</section>
+
+<section id="p-log">
+ <div class="card">
+  <div class="note" style="text-align:center">إجمالي النهارده</div>
+  <div class="big" id="dayTotal">0 ج</div>
+  <div class="note" style="text-align:center" id="dayCount"></div>
+ </div>
+ <div class="card" id="logList"></div>
+ <button class="btn red" id="clearLog">مسح اليومية</button>
+</section>
+
+<section id="p-set">
+ <div class="card">
+  <label>اسم المحل</label>
+  <input type="text" class="txt" id="sName">
+  <label>عنوان الطابعة (مثال: 192.168.1.50)</label>
+  <input type="text" id="sIp" placeholder="192.168.1.50" autocapitalize="off" autocomplete="off">
+ </div>
+ <div class="card">
+  <h2>الأسعار (ج للصفحة) - تقدر تغيّرها</h2>
+  <div class="grid2">
+   <div><label>أبيض وأسود - وجه</label><input type="number" id="pbw1" step="0.25" inputmode="decimal"></div>
+   <div><label>أبيض وأسود - وجهين</label><input type="number" id="pbw2" step="0.25" inputmode="decimal"></div>
+   <div><label>ملوّن - وجه</label><input type="number" id="pcol1" step="0.25" inputmode="decimal"></div>
+   <div><label>ملوّن - وجهين</label><input type="number" id="pcol2" step="0.25" inputmode="decimal"></div>
+  </div>
+  <div class="note">الأرقام الأولية أمثلة تقريبية. غيّرها لأسعارك.</div>
+ </div>
+ <button class="btn" id="saveSet">حفظ الإعدادات</button>
+</section>
+</main>
+
+<nav>
+ <button data-p="p-calc" class="on"><b>🧮</b>الحاسبة</button>
+ <button data-p="p-act"><b>🖨️</b>سكان وطباعة</button>
+ <button data-p="p-log"><b>📒</b>اليومية</button>
+ <button data-p="p-set"><b>⚙️</b>إعدادات</button>
+</nav>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+var KEY_S="printshop.settings.v1",KEY_L="printshop.log.v1";
+var DEF={name:"الرضا",ip:"",bw1:1,bw2:0.75,col1:5,col2:4};
+var $=function(i){return document.getElementById(i)};
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var S=Object.assign({},DEF,load(KEY_S,{}));
+var L=load(KEY_L,[]);
+var st={color:"bw",side:"1"};
+function n(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
+function money(x){x=Math.round(x*100)/100;return (x%1?x.toFixed(2):String(x))+" ج"}
+function price(){return S[st.color+st.side]}
+function calc(){var p=Math.floor(n($("pages").value)),q=Math.floor(n($("qty").value));
+ var t=p*q*price();
+ $("calcTotal").textContent=money(t);
+ $("calcDesc").textContent=p+" صفحة × "+q+" نسخة × "+price()+" ج";
+ return {pages:p,qty:q,total:t}}
+function toast(m){var t=$("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display="none"},1800)}
+function seg(id,key){var b=$(id).querySelectorAll("button");b.forEach(function(x){x.onclick=function(){b.forEach(function(y){y.classList.remove("on")});x.classList.add("on");st[key]=x.dataset.v;calc()}})}
+seg("segColor","color");seg("segSide","side");
+document.querySelectorAll(".stepper button").forEach(function(b){b.onclick=function(){var i=$(b.dataset.s);i.value=Math.max(1,Math.floor(n(i.value))+parseInt(b.dataset.d));calc()}});
+$("pages").oninput=calc;$("qty").oninput=calc;
+$("resetCalc").onclick=function(){$("pages").value=1;$("qty").value=1;calc()};
+function sameDay(ts){var a=new Date(ts),b=new Date();return a.toDateString()===b.toDateString()}
+function hhmm(ts){var d=new Date(ts);return d.toLocaleTimeString("ar-EG",{hour:"2-digit",minute:"2-digit"})}
+function renderLog(){
+ var today=L.filter(function(j){return sameDay(j.ts)});
+ var sum=today.reduce(function(a,j){return a+j.total},0);
+ $("dayTotal").textContent=money(sum);
+ $("dayCount").textContent=today.length+" عملية";
+ var h="";
+ if(!L.length)h='<div class="note" style="text-align:center">مفيش عمليات لسه</div>';
+ L.slice().reverse().forEach(function(j){
+  h+='<div class="row"><div><div class="a">'+j.desc+'</div><div class="t">'+(sameDay(j.ts)?"":new Date(j.ts).toLocaleDateString("ar-EG")+" ")+hhmm(j.ts)+'</div></div><div class="a">'+money(j.total)+'</div></div>'});
+ $("logList").innerHTML=h}
+$("confirmJob").onclick=function(){var c=calc();if(!c.pages||!c.qty||!c.total){toast("اكتب عدد الصفحات");return}
+ var desc=(st.color==="bw"?"أبيض وأسود":"ملوّن")+" - "+(st.side==="1"?"وجه":"وجهين")+" - "+c.pages+" ص × "+c.qty;
+ L.push({ts:Date.now(),desc:desc,total:c.total});save(KEY_L,L);renderLog();toast("اتحفظ ✔ "+money(c.total));
+ $("pages").value=1;$("qty").value=1;calc()};
+$("clearLog").onclick=function(){if(!L.length)return;if(confirm("تمسح كل اليومية؟")){L=[];save(KEY_L,L);renderLog();toast("اتمسحت")}};
+function ipUrl(){var v=(S.ip||"").trim();if(!v)return "";if(!/^https?:\/\//i.test(v))v="http://"+v;return v}
+function applyIp(){var u=ipUrl(),b=$("scanBtn");
+ if(u){b.href=u;b.classList.remove("gray");b.classList.add("alt");$("scanNote").textContent="هيفتح: "+u}
+ else{b.href="#";b.classList.add("gray");b.classList.remove("alt");$("scanNote").textContent="اكتب عنوان الطابعة في الإعدادات الأول"}}
+$("scanBtn").onclick=function(e){if(!ipUrl()){e.preventDefault();toast("اكتب عنوان الطابعة في الإعدادات");show("p-set")}};
+function fillSet(){$("sName").value=S.name;$("sIp").value=S.ip;["bw1","bw2","col1","col2"].forEach(function(k){$("p"+k).value=S[k]});$("hname").textContent="طباعة "+S.name}
+$("saveSet").onclick=function(){S.name=$("sName").value.trim()||DEF.name;S.ip=$("sIp").value.trim();
+ ["bw1","bw2","col1","col2"].forEach(function(k){var v=parseFloat($("p"+k).value);S[k]=isFinite(v)&&v>=0?v:DEF[k]});
+ save(KEY_S,S);fillSet();applyIp();calc();toast("اتحفظت ✔")};
+function show(id){document.querySelectorAll("section").forEach(function(s){s.classList.toggle("on",s.id===id)});document.querySelectorAll("nav button").forEach(function(b){b.classList.toggle("on",b.dataset.p===id)});window.scrollTo(0,0)}
+document.querySelectorAll("nav button").forEach(function(b){b.onclick=function(){show(b.dataset.p)}});
+fillSet();applyIp();calc();renderLog();
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+})();
+</script>
+</body>
+</html>
