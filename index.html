@@ -147,11 +147,12 @@ ol{padding-inline-start:26px;line-height:1.9;margin:0}
 <script>
 (function(){
 var KEY_S="printshop.settings.v1",KEY_L="printshop.log.v1";
-var DEF={name:"الرضا",ip:"",bw1:1,bw2:0.75,col1:5,col2:4};
+var DEF={name:"الرضا",ip:"192.168.8.184",bw1:1,bw2:0.75,col1:5,col2:4};
 var $=function(i){return document.getElementById(i)};
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var S=Object.assign({},DEF,load(KEY_S,{}));
+if(!S.ip)S.ip=DEF.ip;
 var L=load(KEY_L,[]);
 var st={color:"bw",side:"1"};
 function n(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
