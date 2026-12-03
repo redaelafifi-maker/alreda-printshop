@@ -31,7 +31,7 @@ input.txt{direction:rtl}
 .total .n{font-size:46px;font-weight:800;line-height:1.1}
 .total .d{font-size:15px;opacity:.9}
 .btn{display:block;width:100%;font-size:22px;padding:18px;border:0;border-radius:14px;background:#0f766e;color:#fff;font-weight:700;font-family:inherit;text-align:center;text-decoration:none;margin-top:10px}
-.btn.alt{background:#1d4ed8}.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
+.btn.kyo{background:#be185d;font-size:26px;padding:22px;margin:0 0 6px}.btn.alt{background:#1d4ed8}.btn.gray{background:#64748b}.btn.red{background:#b91c1c}
 .btn[disabled]{opacity:.5}
 nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #cbd9d6;padding-bottom:env(safe-area-inset-bottom)}
 nav button{flex:1;border:0;background:none;padding:12px 2px;font-size:15px;font-family:inherit;color:#46635d}
@@ -54,6 +54,10 @@ ol{padding-inline-start:26px;line-height:1.9;margin:0}
 <main>
 
 <section id="p-calc" class="on">
+ <a class="btn kyo" id="openKyo" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.kyocera.kyoprint;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.kyocera.kyoprint;end">🖨️ فتح Kyocera</a>
+ <a class="btn alt machine" href="#" target="_blank" rel="noopener">🌐 صفحة الماكينة</a>
+ <div class="note mnote" style="text-align:center;margin:4px 0 2px"></div>
+ <div class="note" style="text-align:center;margin:2px 0 10px">لو Kyocera مش متسطّب هيفتح لك صفحته في جوجل بلاي. الـ IP بتاع الماكينة بيظهر في صفحة Network Status.</div>
  <div class="card">
   <label>عدد الصفحات</label>
   <div class="stepper"><button data-s="pages" data-d="-1">−</button><input type="number" id="pages" inputmode="numeric" min="1" value="1"><button data-s="pages" data-d="1">+</button></div>
@@ -72,9 +76,20 @@ ol{padding-inline-start:26px;line-height:1.9;margin:0}
 <section id="p-act">
  <div class="card">
   <h2>سكان</h2>
-  <a class="btn alt" id="scanBtn" href="#" target="_blank" rel="noopener">فتح صفحة السكان في الطابعة</a>
+  <a class="btn kyo" href="intent:#Intent;action=android.intent.action.MAIN;category=android.intent.category.LAUNCHER;package=com.kyocera.kyoprint;S.browser_fallback_url=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.kyocera.kyoprint;end">🖨️ فتح Kyocera</a>
+  <a class="btn alt machine" id="scanBtn" href="#" target="_blank" rel="noopener">🌐 صفحة الماكينة</a>
   <div class="note" id="scanNote"></div>
   <div class="note">الموبايل لازم يكون على نفس واي فاي المحل. التطبيق مش بيشغّل الطابعة، بس بيفتح صفحتها.</div>
+ </div>
+ <div class="card">
+  <h2>طريقة السكان (الفيدر)</h2>
+  <ol>
+   <li>حط الورق في الفيدر فوق، الوش لفوق</li>
+   <li>دوس "فتح Kyocera" واختار Scan</li>
+   <li>اختار الطابعة والألوان وPDF</li>
+   <li>دوس Scan، والملف بيتحفظ على موبايلك</li>
+  </ol>
+  <div class="note">الموبايل لازم على نفس واي فاي المحل.</div>
  </div>
  <div class="card">
   <h2>الطباعة من واتساب</h2>
@@ -103,8 +118,9 @@ ol{padding-inline-start:26px;line-height:1.9;margin:0}
  <div class="card">
   <label>اسم المحل</label>
   <input type="text" class="txt" id="sName">
-  <label>عنوان الطابعة (مثال: 192.168.1.50)</label>
+  <label>الـ IP بتاع الماكينة (آي بي الطابعة)</label>
   <input type="text" id="sIp" placeholder="192.168.1.50" autocapitalize="off" autocomplete="off">
+  <div class="note">الـ IP بيظهر في صفحة حالة الشبكة: System Menu &gt; Network Status. شكله زي 192.168.1.50</div>
  </div>
  <div class="card">
   <h2>الأسعار (ج للصفحة) - تقدر تغيّرها</h2>
@@ -170,10 +186,11 @@ $("confirmJob").onclick=function(){var c=calc();if(!c.pages||!c.qty||!c.total){t
  $("pages").value=1;$("qty").value=1;calc()};
 $("clearLog").onclick=function(){if(!L.length)return;if(confirm("تمسح كل اليومية؟")){L=[];save(KEY_L,L);renderLog();toast("اتمسحت")}};
 function ipUrl(){var v=(S.ip||"").trim();if(!v)return "";if(!/^https?:\/\//i.test(v))v="http://"+v;return v}
-function applyIp(){var u=ipUrl(),b=$("scanBtn");
- if(u){b.href=u;b.classList.remove("gray");b.classList.add("alt");$("scanNote").textContent="هيفتح: "+u}
- else{b.href="#";b.classList.add("gray");b.classList.remove("alt");$("scanNote").textContent="اكتب عنوان الطابعة في الإعدادات الأول"}}
-$("scanBtn").onclick=function(e){if(!ipUrl()){e.preventDefault();toast("اكتب عنوان الطابعة في الإعدادات");show("p-set")}};
+function applyIp(){var u=ipUrl();
+ document.querySelectorAll(".machine").forEach(function(b){if(u){b.href=u;b.classList.remove("gray");b.classList.add("alt")}else{b.href="#";b.classList.add("gray");b.classList.remove("alt")}});
+ var t=u?"هيفتح: "+u:"اكتب الـ IP بتاع الماكينة في الإعدادات الأول";
+ document.querySelectorAll(".mnote").forEach(function(n){n.textContent=t});$("scanNote").textContent=t}
+document.querySelectorAll(".machine").forEach(function(b){b.onclick=function(e){if(!ipUrl()){e.preventDefault();toast("اكتب IP الماكينة في الإعدادات");show("p-set")}}});
 function fillSet(){$("sName").value=S.name;$("sIp").value=S.ip;["bw1","bw2","col1","col2"].forEach(function(k){$("p"+k).value=S[k]});$("hname").textContent="طباعة "+S.name}
 $("saveSet").onclick=function(){S.name=$("sName").value.trim()||DEF.name;S.ip=$("sIp").value.trim();
  ["bw1","bw2","col1","col2"].forEach(function(k){var v=parseFloat($("p"+k).value);S[k]=isFinite(v)&&v>=0?v:DEF[k]});
