@@ -132,6 +132,7 @@ details[open] summary:after{content:" ▴"}
 
  <div class="card" id="outCard" style="display:none">
   <button class="btn" id="btnPrint">🖨️ اطبع على الماكينة</button>
+  <div class="note" style="text-align:center">هتختار <b>NokoPrint</b> في شاشة الطباعة (الكابل)</div>
   <div class="grid2">
    <button class="btn alt sm" id="btnPdf">⬇️ PDF</button>
    <button class="btn alt sm" id="btnShare">📤 ابعت</button>
@@ -143,23 +144,32 @@ details[open] summary:after{content:" ▴"}
 <!-- ============ طباعة ============ -->
 <section id="p-print">
  <div class="card">
-  <h2>الماكينة</h2>
-  <div class="row"><div>الاسم</div><div class="a">Utax 402ci</div></div>
-  <div class="row"><div>الآي بي</div><div class="a" id="ipShow">—</div></div>
-  <button class="mini" id="ipEdit" style="width:100%;margin-top:8px">✏️ غيّر الآي بي والأسعار</button>
-  <a class="btn alt" id="machineLink" href="#" target="_blank" rel="noopener">🌐 صفحة الماكينة</a>
-  <div class="note">بتفتح بس والموبايل على واي فاي المحل.</div>
+  <h2>الطباعة بالكابل (USB OTG)</h2>
+  <div class="row"><div>الماكينة</div><div class="a">Utax 402ci</div></div>
+  <ol>
+   <li>وصّل كابل الماكينة في الـ OTG، والـ OTG في الموبايل.</li>
+   <li>من تاب سكان: دوس <b>اطبع على الماكينة</b>.</li>
+   <li>في شاشة الطباعة اختار <b>NokoPrint</b> ← الماكينة.</li>
+   <li>الورق <b>A4</b>، وشوف الألوان والنسخ، وبعدين <b>اطبع</b>.</li>
+  </ol>
+  <div class="note">NokoPrint بتقرا الكابل، وبتنزّل من جوجل بلاي ببلاش. Mopria بتشتغل على الواي فاي بس.</div>
+  <div class="note">لو NokoPrint مش ظاهر في شاشة الطباعة: دوس <b>PDF</b> وبعدين <b>ابعت</b> ← NokoPrint.</div>
  </div>
 
  <div class="card">
-  <h2>ازاي تطبع</h2>
-  <ol>
-   <li>من تاب <b>سكان</b>: صوّر الورق.</li>
-   <li>دوس <b>اطبع على الماكينة</b>.</li>
-   <li>في شاشة الطباعة: اختار <b>Mopria</b> أو اسم الماكينة.</li>
-   <li>الورق <b>A4</b>، وشوف الألوان والنسخ، وبعدين <b>اطبع</b>.</li>
-  </ol>
-  <div class="note">الطباعة بتيجي من شاشة الطباعة بتاعة الأندرويد، مش من التطبيق لوحده.</div>
+  <h2>السكان بكاميرا الموبايل</h2>
+  <div>الكابل بينقل طباعة بس. سكان زجاج الماكينة مش بيوصل للموبايل بالكابل.</div>
+  <div class="note">عشان تشوف الورقة قبل الطباعة: صوّرها بكاميرا التطبيق من تاب سكان، شوفها في الشريط، وبعدين اطبع.</div>
+ </div>
+
+ <div class="card">
+  <details id="netDet">
+   <summary>🌐 لو الماكينة على واي فاي (اختياري)</summary>
+   <div class="row"><div>الآي بي</div><div class="a" id="ipShow">—</div></div>
+   <button class="mini" id="ipEdit" style="width:100%;margin-top:8px">✏️ غيّر الآي بي والأسعار</button>
+   <a class="btn alt" id="machineLink" href="#" target="_blank" rel="noopener">🌐 صفحة الماكينة</a>
+   <div class="note">صفحة الماكينة بتفتح بس لو هي على نفس الواي فاي.</div>
+  </details>
  </div>
 
  <div class="card">
@@ -167,20 +177,9 @@ details[open] summary:after{content:" ▴"}
   <ol>
    <li>افتح الملف في واتساب.</li>
    <li>دوس ⋮ فوق ← <b>مشاركة</b> أو <b>طباعة</b>.</li>
-   <li>اختار Mopria أو اسم الماكينة ← اطبع.</li>
+   <li>اختار <b>NokoPrint</b> (كابل) أو Mopria (واي فاي).</li>
    <li>ارجع للحاسبة واحسب السعر.</li>
   </ol>
- </div>
-
- <div class="card">
-  <h2>سكان من الماكينة (الزجاج أو الفيدر)</h2>
-  <ol>
-   <li>حط الورقة على الزجاج أو في الفيدر.</li>
-   <li>من الماكينة: Scan ← اختار PDF.</li>
-   <li>الملف بيروح على موبايلك (Mopria Scan) أو إيميلك.</li>
-   <li>ارجع هنا ← <b>من الصور</b> ← اختار الملف ← اطبع.</li>
-  </ol>
-  <div class="note">الكاميرا أسرع لورقة أو اتنين، والفيدر أحسن للورق الكتير.</div>
  </div>
 </section>
 
