@@ -146,6 +146,7 @@ details[open] summary:after{content:" ▴"}
   <h2>الماكينة</h2>
   <div class="row"><div>الاسم</div><div class="a">Utax 402ci</div></div>
   <div class="row"><div>الآي بي</div><div class="a" id="ipShow">—</div></div>
+  <button class="mini" id="ipEdit" style="width:100%;margin-top:8px">✏️ غيّر الآي بي والأسعار</button>
   <a class="btn alt" id="machineLink" href="#" target="_blank" rel="noopener">🌐 صفحة الماكينة</a>
   <div class="note">بتفتح بس والموبايل على واي فاي المحل.</div>
  </div>
@@ -713,6 +714,7 @@ $("saveSet").onclick=function(){
 $("machineLink").onclick=function(e){
  if(!ipUrl()){e.preventDefault();toast("اكتب آي بي الماكينة في الإعدادات")}
 };
+$("ipEdit").onclick=function(){show("p-calc");$("setDet").open=true;setTimeout(function(){$("sIp").scrollIntoView({block:"center"})},120)};
 
 /* ---------- boot ---------- */
 $$("#segMode button").forEach(function(b){
