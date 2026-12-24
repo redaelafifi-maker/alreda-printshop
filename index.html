@@ -104,6 +104,12 @@ details[open] summary:after{content:" ▴"}
 }
 /* ---- ميزات المكنة ---- */
 .fhint{background:#fff7ed;border:2px solid #fed7aa;border-radius:14px;padding:12px;font-size:15px;line-height:1.65;color:#7c2d12;margin-bottom:12px}
+.sbox{position:relative;margin-bottom:14px}
+input.q{width:100%;font-size:18px;padding:14px 44px 14px 14px;border:2px solid #cbd9d6;border-radius:14px;background:#fff;font-family:inherit;direction:rtl;text-align:right;color:#10231f}
+input.q:focus{outline:none;border-color:#0f766e}
+.qx{display:none;position:absolute;top:50%;left:8px;transform:translateY(-50%);border:0;background:#e6f4f1;color:#0f766e;font-size:16px;font-weight:700;width:30px;height:30px;border-radius:50%;font-family:inherit}
+.secttl{font-size:17px;font-weight:800;margin:16px 0 8px;color:#0f766e}
+.secsub{font-size:14px;color:#6b7f7a;margin:-4px 0 8px;line-height:1.5}
 .fcard{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 4px #0002;display:flex;gap:12px;align-items:center;border:2px solid transparent;cursor:pointer}
 .fcard:active{border-color:#0f766e;background:#f7fbfa}
 .fcard .fi{flex:0 0 auto;width:50px;height:50px;border-radius:14px;background:#e6f4f1;color:#0f766e;display:flex;align-items:center;justify-content:center;font-size:25px}
@@ -111,6 +117,18 @@ details[open] summary:after{content:" ▴"}
 .fcard h3{margin:0 0 3px;font-size:18px;font-weight:800;line-height:1.3}
 .fcard p{margin:0;font-size:14.5px;color:#5b716c;line-height:1.45}
 .fcard .fa{color:#9fb3ae;font-size:26px;flex:0 0 auto}
+.irow{display:flex;gap:10px;align-items:center;background:#fffbeb;border:2px solid #fde68a;border-radius:12px;padding:10px 12px;margin-bottom:7px;font-size:16px;cursor:pointer}
+.irow:active{background:#fef3c7}
+.irow .n{flex:0 0 auto;min-width:34px;height:34px;border-radius:10px;background:#b45309;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.irow .t{flex:1;line-height:1.45;color:#4a2c05}
+.irow .a{color:#c99a3a;font-size:22px}
+.frow{display:flex;gap:10px;align-items:center;background:#fff;border-radius:12px;padding:11px 12px;margin-bottom:7px;box-shadow:0 1px 3px #0001;font-size:16.5px;cursor:pointer}
+.frow:active{background:#f7fbfa}
+.frow .n{flex:0 0 auto;min-width:36px;height:36px;border-radius:10px;background:#0f766e;color:#fff;font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;padding:0 4px}
+.frow .t{flex:1;line-height:1.45}
+.frow .a{color:#9fb3ae;font-size:24px}
+.empty{background:#fff;border-radius:12px;padding:18px;text-align:center;color:#6b7f7a;font-size:16px;line-height:1.6}
+.fnote{background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.6;margin:12px 0 10px;text-align:center}
 .backbtn{border:0;background:#eef4f3;color:#0f766e;font-size:17px;font-weight:700;font-family:inherit;border-radius:12px;padding:12px 16px;margin-bottom:12px;width:100%}
 .ftitle{font-size:21px;font-weight:800;margin:0 0 6px;line-height:1.35}
 .fsub{font-size:15px;color:#5b716c;margin:0 0 12px;line-height:1.55}
@@ -121,7 +139,8 @@ details[open] summary:after{content:" ▴"}
 .steps li .tx{flex:1;padding-top:6px}
 .res{background:#0f766e;color:#fff;border-radius:14px;padding:12px 14px;font-size:16.5px;font-weight:700;line-height:1.55;margin-top:10px}
 .warn{background:#fef2f2;border:2px solid #fecaca;color:#991b1b;border-radius:14px;padding:12px;font-size:15.5px;line-height:1.6;margin-top:10px}
-.fnote{background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.6;margin:4px 0 10px;text-align:center}
+.vidsay{background:#eef4f3;color:#0f766e;border-radius:14px;padding:14px;font-size:17px;font-weight:700;text-align:center;line-height:1.5}
+.vidbtn{background:#1877f2;margin-top:10px}
 
 </style>
 </head>
@@ -251,8 +270,22 @@ details[open] summary:after{content:" ▴"}
 <!-- ============ ميزات المكنة ============ -->
 <section id="p-feat">
  <div class="fhint">كل ميزة ليها كارت. دوس على الكارت تطلعلك الخطوات بالترتيب. لو لقيت مكتوب جانبها «(غير مؤكد)» يبقى اسم الخطوة ممكن يختلف شوية على شاشتك.</div>
- <div id="featList"></div>
- <p class="fnote">كل ميزة تحت تقدر تحفظها مرة واحدة كبرنامج، وبعدها تبقى بضغطة.</p>
+ <div class="sbox">
+  <input id="featQ" class="q" type="text" inputmode="search" placeholder="دوّر: بطاقة، كوشيه، أو رقم ميزة" autocomplete="off">
+  <button id="featQx" class="qx" aria-label="مسح البحث">✕</button>
+ </div>
+ <div id="favWrap">
+  <h2 class="secttl">⭐ المفضلة</h2>
+  <div id="featList"></div>
+ </div>
+ <div id="impWrap">
+  <h2 class="secttl">🔥 مهم للمحل</h2>
+  <p class="secsub">أكتر 12 ميزة تنفع شغل المحل كل يوم.</p>
+  <div id="impList"></div>
+ </div>
+ <h2 class="secttl" id="allTtl">كل الميزات</h2>
+  <div id="allList"></div>
+ <p class="fnote" id="fnote">كل ميزة تحت تقدر تحفظها مرة واحدة كبرنامج، وبعدها تبقى بضغطة.</p>
 </section>
 
 <section id="p-featstep">
@@ -752,125 +785,226 @@ $("ipEdit").onclick=function(){show("p-calc");$("setDet").open=true;setTimeout(f
 
 /* ================= ميزات المكنة ================= */
 var FEATURES=[
- {icon:"⭐",name:"حفظ إعداداتك كبرنامج بضغطة (Program / برنامج)",benefit:"تظبط الإعدادات مرة واحدة وتحفظها «برنامج»، وبعدها أي حد يدوس عليه مرة واحدة ويدوس Start.",
-  result:"مثال: ورق A4 عادي، زوم 100%، أبيض وأسود، وش واحد، دمج مقفول.",
-  unc:"شكل شاشة الحفظ غير مؤكد.",
-  steps:["من الشاشة الرئيسية دوس «نسخ» (Copy).",
-         "ظبّط الإعدادات من التابات اللي تحت: إعداد سريع / تنظيم وورق وتشطيب / لون وجودة صورة / تخطيط وتحرير / إعداد متقدم (نوع الأصل ومقاسه، الورق، الزوم، اللون، وش وضهر، الدمج).",
-         "دوس تاب «برنامج» (Program) — آخر تاب على يمين شريط التبويبات — أو أيقونة «برنامج» في الصف السفلي من الشاشة الرئيسية.",
-         "احفظ الإعداد باسم.",
-         "بعد كده أي حد يدوس على البرنامج مرة واحدة، الإعدادات كلها ترجع زي ما هي، وبعدها دوس «Start»."]},
- {icon:"💳",name:"تصوير البطاقة 9 نسخ على A4",benefit:"بطاقة واحدة تطلع 9 نسخ على ورقة A4 واحدة (3×3).",
-  result:"النتيجة: 9 كروت في الورقة.",
-  steps:["دوس «نسخ».",
-         "اختار ورق «A4 عادي».",
-         "دوس «حجم الأصل».",
-         "دوس «إدخال الحجم».",
-         "اكتب المقاس: 99 مم × 70 مم.",
-         "افتح تاب «تخطيط / تحرير / نسبة».",
-         "دوس «تكرار الصورة».",
-         "دوس «الزوم الأولوية» وحددها 100%.",
-         "دوس «موافق».",
-         "دوس «البداية»."]},
- {icon:"🧾",name:"تصوير البطاقة 10 نسخ على A4",benefit:"بطاقة واحدة تطلع 10 نسخ على ورقة A4 (5×2).",
-  result:"النتيجة: 10 كروت في الورقة.",
-  steps:["دوس «نسخ».",
-         "اختار ورق «A4 عادي».",
-         "دوس «حجم الأصل».",
-         "دوس «إدخال الحجم».",
-         "اكتب المقاس: 105 مم × 59 مم.",
-         "افتح تاب «تخطيط / تحرير / نسبة».",
-         "دوس «تكرار الصورة».",
-         "دوس «الزوم الأولوية» وحددها 100%.",
-         "دوس «موافق».",
-         "دوس «اقلب البطاقة والورقة في الدرج».",
-         "دوس «البداية»."]},
- {icon:"📇",name:"3 نسخ وش وضهر على A5",benefit:"وش وضهر البطاقة، 3 نسخ على ورقة A5.",
-  result:"النتيجة: 3 نسخ وش وضهر على ورقة A5.",
-  steps:["اختار الورق «A5».",
-         "دوس «حجم الأصل».",
-         "دوس «إدخال الحجم» واكتب 70 × 148.",
-         "افتح تاب «تخطيط / تحرير / نسبة».",
-         "دوس «تكرار الصورة».",
-         "دوس «الزوم الأولوية» وحددها 100%.",
-         "دوس «البداية».",
-         "اقلب البطاقة والورقة في الدرج.",
-         "دوس «البداية» تاني."]},
- {icon:"📄",name:"إعدادات ورق الكوشيه والاستيكر",benefit:"تظبط نوع الورق والوزن والدرج مرة واحدة، وبعدها كل طباعة تطلع صح.",
-  unc:"أسماء الحقول جوه الصف غير مؤكدة.",
-  steps:["افتح «قائمة النظام» (أو من شريط التبويبات اللي تحت).",
-         "دوس «إعدادات الورق».",
-         "اختار الصف اللي عايز تعدله.",
-         "حدد نوع الورق (كوشيه / استيكر / ليبل) والوزن والدرج."]},
- {icon:"🖋",name:"علامة مائية أو رقم تليفون على أي تصوير (Form Overlay)",benefit:"تحط علامة أو رقم تليفون على كل تصوير، من غير ما تلمس الورقة الأصلية.",
-  result:"النتيجة: العلامة أو الرقم بيطلعوا على كل نسخة وانت بتصور عادي.",
-  steps:["دوس «نسخ».",
-         "افتح تاب «تخطيط / تحرير / نسبة».",
-         "دوس «Form Overlay».",
-         "دوس «Scan New Form» وصور ورقة فيها العلامة مرة واحدة، أو «Select Stored Form» لو العلامة متسجلة عندك.",
-         "ظبط «الكثافة» (10% والمدى من 10 إلى 100).",
-         "اختار «Form on Original Image» أو «Finishing Image».",
-         "خلي الأصل A4 والزوم 100%.",
-         "دوس «Preview» أو «Proof Copy» عشان تشوف النتيجة قبل ما تطبع.",
-         "دوس «Add Shortcut» لو عايزها اختصار على المكنة.",
-         "دوس «OK».",
-         "دوس «Start»."]},
- {icon:"📦",name:"Job Box — تحفظ عملية وتسترجعها",benefit:"تحفظ عملية التصوير كلها وترجع تطبعها بضغطة بدل ما تعيد الإعداد من الأول.",
-  unc:"مسار القوائم جوه Job Box غير مؤكد.",
-  steps:["من الشاشة الرئيسية دوس «Job Box».",
-         "ترجع تطبع العملية المحفوظة بضغطة بدل ما تعيد الإعداد."]},
- {icon:"📱",name:"تعريف الموبايل على المكنة بـ NFC",benefit:"تلمّس الموبايل على المكنة تتعرف عليه وتطبع من الموبايل على طول.",
-  warn:"الميزة دي محتاجة المكنة على الشبكة (واي فاي أو كابل شبكة في الراوتر) والموبايل على نفس الشبكة. المكنة عندك دلوقتي على كابل USB مع NokoPrint، فمحتاجة توصيلها بالراوتر الأول.",
-  steps:["اتأكد إن المكنة على الشبكة (واي فاي أو كابل شبكة في الراوتر).",
-         "اتأكد إن الموبايل على نفس الشبكة.",
-         "قرب الموبايل من علامة NFC على المكنة عشان تتعرف عليه.",
-         "اطبع من الموبايل على طول."]},
- {icon:"🎯",name:"حل ترحيل النص في الهوامش (Start Position)",benefit:"لو النص بيتقطع في الهوامش، تظبط مكان البداية وترجع الطباعة مكانها.",
-  unc:"أسماء القوائم اللي توصل لـ Start Position غير مؤكدة.",
-  steps:["جهّز المستند بهوامش 1 سم من الأربع جهات.",
-         "على المكنة ادخل «Start Position».",
-         "حدد القيمة بلوحة الأرقام.",
-         "دوس «Start»."]}
+ {icon:"⭐",name:"حفظ إعداداتك كبرنامج بضغطة (Program / برنامج)",benefit:"تظبط الإعدادات مرة واحدة وتحفظها «برنامج»، وبعدها أي حد يدوس عليه مرة واحدة ويدوس Start.",num:5},
+ {icon:"💳",name:"تصوير البطاقة 9 نسخ على A4",benefit:"بطاقة واحدة تطلع 9 نسخ على ورقة A4 واحدة (3×3).",num:64},
+ {icon:"🧾",name:"تصوير البطاقة 10 نسخ على A4",benefit:"بطاقة واحدة تطلع 10 نسخ على ورقة A4 (5×2).",num:40},
+ {icon:"📇",name:"3 نسخ وش وضهر على A5",benefit:"وش وضهر البطاقة، 3 نسخ على ورقة A5.",num:35},
+ {icon:"📄",name:"إعدادات ورق الكوشيه والاستيكر",benefit:"تظبط نوع الورق والوزن والدرج مرة واحدة، وبعدها كل طباعة تطلع صح.",num:45},
+ {icon:"🖋",name:"علامة مائية أو رقم تليفون على أي تصوير (Form Overlay)",benefit:"تحط علامة أو رقم تليفون على كل تصوير، من غير ما تلمس الورقة الأصلية.",num:55},
+ {icon:"📦",name:"Job Box — تحفظ عملية وتسترجعها",benefit:"تحفظ عملية التصوير كلها وترجع تطبعها بضغطة بدل ما تعيد الإعداد من الأول.",num:37},
+ {icon:"📱",name:"تعريف الموبايل على المكنة بـ NFC",benefit:"تلمّس الموبايل على المكنة تتعرف عليه وتطبع من الموبايل على طول.",num:13},
+ {icon:"🎯",name:"حل ترحيل النص في الهوامش (Start Position)",benefit:"لو النص بيتقطع في الهوامش، تظبط مكان البداية وترجع الطباعة مكانها.",num:56}
 ];
+var ALL=[
+ {n:2,t:"الميزة رقم ٢ وازاى تخلى الشعار او البادج بتاعك موجود على اى مذكرة متصورة فى المكنة",u:"https://www.facebook.com/reel/983308181399620/"},
+ {n:3,t:"تصوير البطاقة 8 نسخ على ورقة A4",u:"https://www.facebook.com/reel/1048853654526632/"},
+ {n:4,t:"تصوير البطاقة نسختين الوش والضهر على وجه واحد على ورقة A4",u:"https://www.facebook.com/reel/2003867700328642/"},
+ {n:5,t:"كيف تلخص اعدادات التصوير بضغطة زر واحد بس",u:"https://www.facebook.com/reel/2303997237077036/"},
+ {n:8,t:"تصوير البطاقة وش وضهر مرة واحدة على ورقة A4",u:"https://www.facebook.com/reel/1372526391655902/"},
+ {n:9,t:"تصوير البطاقة الوش والضهر على وجه واحد على ورقة A5 باستخدام ID CARD",u:"https://www.facebook.com/reel/27935789652742315/"},
+ {n:10,t:"ازاى تطبع من الموبايل",u:"https://www.facebook.com/reel/1721456089160908/"},
+ {n:11,t:"تصوير بطاقتين 4 نسخ على ورقة واحدة",u:"https://www.facebook.com/reel/1990883891629794/"},
+ {n:12,t:"تصوير البطاقة الوش والضهر على وجه واحد على ورقة A4",u:"https://www.facebook.com/reel/1826719384982428/"},
+ {n:13,t:"تعريف الموبايل على المكنة باستخدام خاصية الNFC",u:"https://www.facebook.com/reel/2071786000364697/"},
+ {n:14,t:"باسوورد لكل مكن الكيوسيرا",u:"https://www.facebook.com/reel/1745161490016646/"},
+ {n:15,t:"تحويل شاشة المكنة لشاشة احترافية",u:"https://www.facebook.com/reel/2989841584688684/"},
+ {n:16,t:"تحميل التعريف للمكنة من موقع الشركة",u:"https://www.facebook.com/reel/1072025451859524/"},
+ {n:17,t:"توصيل المكنة على الكمبيوتر عن طريق كابل usb",u:"https://www.facebook.com/reel/900839489487055/"},
+ {n:19,t:"ادخال عنوان للمكنة",u:"https://www.facebook.com/reel/1031310209741332/"},
+ {n:20,t:"كيف تعرف صيغة عنوان المكنة على الشبكة",u:"https://www.facebook.com/reel/38018069811173960/"},
+ {n:21,t:"كيف تعلم العنوان الصحيح للمكنة",u:"https://www.facebook.com/reel/1394249619583519/"},
+ {n:22,t:"تصوير الكارت الشخصى على ورقة كوشيه",u:"https://www.facebook.com/reel/1584138373193333/"},
+ {n:23,t:"تصوير البطاقة 6 نسخ",u:"https://www.facebook.com/reel/2237131557139678/"},
+ {n:24,t:"ازاى تعمل اختصار او شورت كات للوظائف المستخدمة كتير",u:"https://www.facebook.com/reel/1541579367655664/"},
+ {n:25,t:"تصوير البطاقة نسختين على ورقة A6",u:"https://www.facebook.com/reel/1798372614838843/"},
+ {n:26,t:"الطباعة من الفلاشة",u:"https://www.facebook.com/reel/4130670143896732/"},
+ {n:28,t:"تصوير البطاقة نسختين وش وضهر على ورقة A5",u:"https://www.facebook.com/reel/1016173211446444/"},
+ {n:29,t:"تصوير البطاقة الوش والضهر جنب بعض على ورقة A4",u:"https://www.facebook.com/reel/1136481355565972/"},
+ {n:30,t:"حل مشكلة الحرارة للمكن السريع 70-80 صورة",u:"https://www.facebook.com/reel/1129956586025321/"},
+ {n:31,t:"اخذ نسخة احتياطية من الهارد على الفلاشة",u:"https://www.facebook.com/reel/1007383842315993/"},
+ {n:32,t:"تصوير البطاقة وش وضهر على ورقة A6",u:"https://www.facebook.com/reel/1453678259910684/"},
+ {n:33,t:"تصوير البطاقة 3 نسخ وش وضهر على ورقة A4",u:"https://www.facebook.com/reel/1408004014838949/"},
+ {n:34,t:"تصوير البطاقة الوش والضهر جنب بعض",u:"https://www.facebook.com/reel/1429490512458847/"},
+ {n:35,t:"تصوير البطاقة 3 نسخ وش وضهر على ورقة A5",u:"https://www.facebook.com/reel/1805808097271947/"},
+ {n:36,t:"تصوير ملزمة A4 على هيئة كراسة على ورق A3",u:"https://www.facebook.com/reel/1852401389457164/"},
+ {n:37,t:"حفظ عمليات التصوير واسترجاعها فى اى وقت",u:"https://www.facebook.com/reel/910277842165370/"},
+ {n:38,t:"تصوير ملزمة على هيئة كراسة على ورق A4",u:"https://www.facebook.com/reel/1461804426001523/"},
+ {n:39,t:"ازاى تسجل صورتك وبياناتك على المكنة الكيوسيرا",u:"https://www.facebook.com/reel/1752007809411595/"},
+ {n:40,t:"تصوير البطاقة 10 نسخ على ورقة A4",u:"https://www.facebook.com/reel/1301450305350863/"},
+ {n:42,t:"الغاء سنسور الحركة",u:"https://www.facebook.com/reel/1617200459813825/"},
+ {n:43,t:"ضبط تدرج الالوان فى عملية التصوير",u:"https://www.facebook.com/reel/3453847188131944/"},
+ {n:44,t:"تصوير شهادة الميلاد نسختين على ورقة A4",u:"https://www.facebook.com/reel/2264256214117627/"},
+ {n:45,t:"ضبط اعدادات الورق المخصص كالكوشيه والاستيكر",u:"https://www.facebook.com/reel/1372725237974729/"},
+ {n:46,t:"ترقيم الصفحات عند التصوير",u:"https://www.facebook.com/reel/1565234752071519/"},
+ {n:47,t:"اسباب رفض التست فى ضبط تدرج الالوان",u:"https://www.facebook.com/reel/1846704222879620/"},
+ {n:48,t:"ضبط مقاس التمانيات او ال B4",u:"https://www.facebook.com/reel/1092836453596345/"},
+ {n:50,t:"توصيل المكنة بالكمبيوتر بكابل شبكة مباشرة بدون راوتر",u:"https://www.facebook.com/reel/1611174974083888/"},
+ {n:52,t:"فتح بوابة الحبر اوتوماتيك لموديلات 06-07",u:"https://www.facebook.com/reel/1753698719192621/"},
+ {n:53,t:"تصوير ملزمة على ورق مقاس B4 على هيئة كراسة",u:"https://www.facebook.com/reel/1094034979836098/"},
+ {n:54,t:"تحويل المكنة الكيوسيرا الى تريانف ادلر والعكس",u:"https://www.facebook.com/reel/2508704302945058/"},
+ {n:55,t:"عمل علامة مائية او تسجيل رقم تليفونك على اى مذكرة بتصورها",u:"https://www.facebook.com/reel/2239389816999721/"},
+ {n:56,t:"ترحيل الهوامش — الجزء الأول",u:"https://www.facebook.com/reel/1044705828587912/"},
+ {n:57,t:"ترحيل الهوامش — الجزء الثاني",u:"https://www.facebook.com/reel/1645633160402915/"},
+ {n:58,t:"ترحيل الهوامش — الجزء الثالث",u:"https://www.facebook.com/reel/1088378797406883/"},
+ {n:59,t:"ترحيل الهوامش — الجزء الأخير",u:"https://www.facebook.com/reel/1118226667516711/"},
+ {n:60,t:"تخزين المستندات على هارد المكنة",u:"https://www.facebook.com/reel/1418346593826040/"},
+ {n:61,t:"تسجيل اسمك او رقم تليفونك على اى مذكرة بتتصور",u:"https://www.facebook.com/reel/1416763856741039/"},
+ {n:62,t:"تحويل المكنة لشبكة واى فاي",u:"https://www.facebook.com/reel/1408946334642633/"},
+ {n:63,t:"تسجيل البيانات والتاريخ والاسم والعنوان على اى مذكرة",u:"https://www.facebook.com/reel/972296438774338/"},
+ {n:64,t:"تصوير البطاقة 9 نسخ على ورقة A4",u:"https://www.facebook.com/reel/1170501275488913/"},
+ {n:65,t:"ازاى تعبى الحبر وتفضى العادم لموديلات 06",u:"https://www.facebook.com/reel/1697072838519394/"}
+];
+var IMP=[
+ {n:5,t:"تلخيص إعدادات التصوير بضغطة زر"},
+ {n:24,t:"اختصار للوظائف المستخدمة كتير"},
+ {n:64,t:"تصوير البطاقة 9 نسخ على A4"},
+ {n:40,t:"تصوير البطاقة 10 نسخ على A4"},
+ {n:33,t:"البطاقة 3 نسخ وش وضهر على A4"},
+ {n:23,t:"تصوير البطاقة 6 نسخ"},
+ {n:22,t:"الكارت الشخصي على ورق كوشيه"},
+ {n:45,t:"إعدادات الورق المخصص (كوشيه/استيكر)"},
+ {n:55,t:"علامة مائية أو رقم تليفون على المذكرة"},
+ {n:44,t:"شهادة الميلاد نسختين على A4"},
+ {n:36,t:"الملزمة كراسة على A3 (ومعاها 38 و53)"},
+ {n:37,t:"Job Box: حفظ عمليات التصوير واسترجاعها"}
+];
+var STEPS={
+ 5:{steps:["من الشاشة الرئيسية دوس «نسخ» (Copy).","ظبّط الإعدادات من التابات اللي تحت: إعداد سريع / تنظيم وورق وتشطيب / لون وجودة صورة / تخطيط وتحرير / إعداد متقدم (نوع الأصل ومقاسه، الورق، الزوم، اللون، وش وضهر، الدمج).","دوس تاب «برنامج» (Program) — آخر تاب على يمين شريط التبويبات — أو أيقونة «برنامج» في الصف السفلي من الشاشة الرئيسية.","احفظ الإعداد باسم.","بعد كده أي حد يدوس على البرنامج مرة واحدة، الإعدادات كلها ترجع زي ما هي، وبعدها دوس «Start»."],result:"مثال: ورق A4 عادي، زوم 100%، أبيض وأسود، وش واحد، دمج مقفول.",unc:"شكل شاشة الحفظ غير مؤكد."},
+ 64:{steps:["دوس «نسخ».","اختار ورق «A4 عادي».","دوس «حجم الأصل».","دوس «إدخال الحجم».","اكتب المقاس: 99 مم × 70 مم.","افتح تاب «تخطيط / تحرير / نسبة».","دوس «تكرار الصورة».","دوس «الزوم الأولوية» وحددها 100%.","دوس «موافق».","دوس «البداية»."],result:"النتيجة: 9 كروت في الورقة."},
+ 40:{steps:["دوس «نسخ».","اختار ورق «A4 عادي».","دوس «حجم الأصل».","دوس «إدخال الحجم».","اكتب المقاس: 105 مم × 59 مم.","افتح تاب «تخطيط / تحرير / نسبة».","دوس «تكرار الصورة».","دوس «الزوم الأولوية» وحددها 100%.","دوس «موافق».","دوس «اقلب البطاقة والورقة في الدرج».","دوس «البداية»."],result:"النتيجة: 10 كروت في الورقة."},
+ 35:{steps:["اختار الورق «A5».","دوس «حجم الأصل».","دوس «إدخال الحجم» واكتب 70 × 148.","افتح تاب «تخطيط / تحرير / نسبة».","دوس «تكرار الصورة».","دوس «الزوم الأولوية» وحددها 100%.","دوس «البداية».","اقلب البطاقة والورقة في الدرج.","دوس «البداية» تاني."],result:"النتيجة: 3 نسخ وش وضهر على ورقة A5."},
+ 45:{steps:["افتح «قائمة النظام» (أو من شريط التبويبات اللي تحت).","دوس «إعدادات الورق».","اختار الصف اللي عايز تعدله.","حدد نوع الورق (كوشيه / استيكر / ليبل) والوزن والدرج."],unc:"أسماء الحقول جوه الصف غير مؤكدة."},
+ 55:{steps:["دوس «نسخ».","افتح تاب «تخطيط / تحرير / نسبة».","دوس «Form Overlay».","دوس «Scan New Form» وصور ورقة فيها العلامة مرة واحدة، أو «Select Stored Form» لو العلامة متسجلة عندك.","ظبط «الكثافة» (10% والمدى من 10 إلى 100).","اختار «Form on Original Image» أو «Finishing Image».","خلي الأصل A4 والزوم 100%.","دوس «Preview» أو «Proof Copy» عشان تشوف النتيجة قبل ما تطبع.","دوس «Add Shortcut» لو عايزها اختصار على المكنة.","دوس «OK».","دوس «Start»."],result:"النتيجة: العلامة أو الرقم بيطلعوا على كل نسخة وانت بتصور عادي."},
+ 37:{steps:["من الشاشة الرئيسية دوس «Job Box».","ترجع تطبع العملية المحفوظة بضغطة بدل ما تعيد الإعداد."],unc:"مسار القوائم جوه Job Box غير مؤكد."},
+ 13:{steps:["اتأكد إن المكنة على الشبكة (واي فاي أو كابل شبكة في الراوتر).","اتأكد إن الموبايل على نفس الشبكة.","قرب الموبايل من علامة NFC على المكنة عشان تتعرف عليه.","اطبع من الموبايل على طول."],warn:"الميزة دي محتاجة المكنة على الشبكة (واي فاي أو كابل شبكة في الراوتر) والموبايل على نفس الشبكة. المكنة عندك دلوقتي على كابل USB مع NokoPrint، فمحتاجة توصيلها بالراوتر الأول."},
+ 56:{steps:["جهّز المستند بهوامش 1 سم من الأربع جهات.","على المكنة ادخل «Start Position».","حدد القيمة بلوحة الأرقام.","دوس «Start»."],unc:"أسماء القوائم اللي توصل لـ Start Position غير مؤكدة."}
+};
 
-function featOpen(i){
- var f=FEATURES[i],b=$("featBody");
+function featNorm(s){
+ s=String(s==null?"":s);
+ s=s.replace(/[\u064B-\u0652\u0670\u0640]/g,"");
+ s=s.replace(/[\u0623\u0625\u0622\u0671]/g,"\u0627").replace(/\u0649/g,"\u064A").replace(/\u0629/g,"\u0647");
+ s=s.replace(/[\u0660-\u0669]/g,function(d){return String(d.charCodeAt(0)-1632)});
+ s=s.replace(/[\u06F0-\u06F9]/g,function(d){return String(d.charCodeAt(0)-1776)});
+ s=s.replace(/\s+/g," ").replace(/^ | $/g,"");
+ return s.toLowerCase();
+}
+function featFind(n){
+ for(var i=0;i<ALL.length;i++){if(ALL[i].n===n)return ALL[i]}
+ return null;
+}
+function el(tag,cls,txt){
+ var e=document.createElement(tag);
+ if(cls)e.className=cls;
+ if(txt!=null)e.textContent=txt;
+ return e;
+}
+function featShow(o){
+ var b=$("featBody");
  b.innerHTML="";
- var h=document.createElement("h2");h.className="ftitle";h.textContent=f.name;b.appendChild(h);
- var sb=document.createElement("p");sb.className="fsub";sb.textContent=f.benefit;b.appendChild(sb);
- var sc=document.createElement("div");sc.className="schint";sc.textContent="احفظها اختصار على المكنة بـ Add Shortcut عشان ترجع لها بضغطة.";b.appendChild(sc);
- var ol=document.createElement("ol");ol.className="steps";
- f.steps.forEach(function(t,n){
-  var li=document.createElement("li");
-  var num=document.createElement("span");num.className="num";num.textContent=String(n+1);
-  var tx=document.createElement("span");tx.className="tx";tx.textContent=t;
-  li.appendChild(num);li.appendChild(tx);ol.appendChild(li);
- });
- b.appendChild(ol);
- if(f.result){var r=document.createElement("div");r.className="res";r.textContent=f.result;b.appendChild(r)}
- if(f.warn){var w=document.createElement("div");w.className="warn";w.textContent=f.warn;b.appendChild(w)}
- if(f.unc){var u=document.createElement("div");u.className="warn";u.textContent="(غير مؤكد) "+f.unc;b.appendChild(u)}
- var bk=document.createElement("button");bk.className="backbtn";bk.style.marginTop="14px";bk.textContent="↩ رجوع للميزات";
+ b.appendChild(el("h2","ftitle",o.title));
+ if(o.benefit)b.appendChild(el("p","fsub",o.benefit));
+ var st=STEPS[o.num];
+ if(st){
+  b.appendChild(el("div","schint","احفظها اختصار على المكنة بـ Add Shortcut عشان ترجع لها بضغطة."));
+  var ol=el("ol","steps");
+  st.steps.forEach(function(t,n){
+   var li=el("li");
+   li.appendChild(el("span","num",String(n+1)));
+   li.appendChild(el("span","tx",t));
+   ol.appendChild(li);
+  });
+  b.appendChild(ol);
+  if(st.result)b.appendChild(el("div","res",st.result));
+  if(st.warn)b.appendChild(el("div","warn",st.warn));
+  if(st.unc)b.appendChild(el("div","warn","(غير مؤكد) "+st.unc));
+ }else{
+  b.appendChild(el("div","vidsay","الخطوات لسه — اتفرج على الفيديو"));
+ }
+ if(o.video){
+  var a=document.createElement("a");
+  a.className="btn vidbtn";a.href=o.video;a.target="_blank";a.rel="noopener";
+  a.textContent="▶ افتح الفيديو";
+  b.appendChild(a);
+ }
+ var bk=el("button","backbtn","\u21A9 رجوع للميزات");
+ bk.style.marginTop="14px";
  bk.onclick=function(){show("p-feat")};
  b.appendChild(bk);
  show("p-featstep");
- var nb=document.querySelector('nav button[data-p="p-feat"]');if(nb)nb.classList.add("on");
+ var nb=document.querySelector('nav button[data-p="p-feat"]');
+ if(nb)nb.classList.add("on");
  window.scrollTo(0,0);
+}
+function featOpenFav(i){
+ var f=FEATURES[i];
+ featShow({title:f.name,benefit:f.benefit,num:f.num});
+}
+function featOpenNum(n){
+ var f=featFind(n);
+ if(!f)return;
+ featShow({title:"ميزة "+n+" — "+f.t,num:n,video:f.u});
+}
+function featRow(f,withArrow){
+ var d=el("div","frow");
+ d.appendChild(el("span","n",String(f.n)));
+ d.appendChild(el("span","t",f.t));
+ if(withArrow!==false)d.appendChild(el("span","a","\u2039"));
+ d.onclick=function(){featOpenNum(f.n)};
+ return d;
+}
+function featRenderAll(q){
+ var list=$("allList");
+ list.innerHTML="";
+ var nq=featNorm(q);
+ var shown=0;
+ ALL.forEach(function(f){
+  if(nq){
+   var ok=featNorm(f.t).indexOf(nq)>=0;
+   if(!ok){
+    var digs=nq.match(/\d+/g);
+    if(digs&&digs.indexOf(String(f.n))>=0)ok=true;
+   }
+   if(!ok)return;
+  }
+  shown++;
+  list.appendChild(featRow(f));
+ });
+ var searching=!!nq;
+ $("favWrap").style.display=searching?"none":"";
+ $("impWrap").style.display=searching?"none":"";
+ $("fnote").style.display=searching?"none":"";
+ $("allTtl").textContent=searching?("نتائج البحث ("+shown+")"):("كل الميزات ("+ALL.length+")");
+ if(searching&&shown===0){
+  list.appendChild(el("div","empty","مفيش ميزة بالاسم ده. جرّب كلمة تانية أو رقم الميزة."));
+ }
 }
 (function featBuild(){
  var list=$("featList");
  FEATURES.forEach(function(f,i){
-  var d=document.createElement("div");d.className="fcard";
-  var ic=document.createElement("div");ic.className="fi";ic.textContent=f.icon;
-  var tx=document.createElement("div");tx.className="ft";
-  var h=document.createElement("h3");h.textContent=f.name;
-  var p=document.createElement("p");p.textContent=f.benefit;
-  tx.appendChild(h);tx.appendChild(p);
-  var ar=document.createElement("div");ar.className="fa";ar.textContent="‹";
-  d.appendChild(ic);d.appendChild(tx);d.appendChild(ar);
-  d.onclick=function(){featOpen(i)};
+  var d=el("div","fcard");
+  d.appendChild(el("div","fi",f.icon));
+  var tx=el("div","ft");
+  tx.appendChild(el("h3",null,f.name));
+  tx.appendChild(el("p",null,f.benefit));
+  d.appendChild(tx);
+  d.appendChild(el("div","fa","\u2039"));
+  d.onclick=function(){featOpenFav(i)};
   list.appendChild(d);
  });
+ var imp=$("impList");
+ IMP.forEach(function(x){
+  var d=el("div","irow");
+  d.appendChild(el("span","n",String(x.n)));
+  d.appendChild(el("span","t",x.t));
+  d.appendChild(el("span","a","\u2039"));
+  d.onclick=function(){featOpenNum(x.n)};
+  imp.appendChild(d);
+ });
+ featRenderAll("");
+ var q=$("featQ");
+ q.addEventListener("input",function(){featRenderAll(q.value);$("featQx").style.display=q.value?"block":"none"});
+ $("featQx").onclick=function(){q.value="";featRenderAll("");$("featQx").style.display="none";q.focus()};
  $("featBack").onclick=function(){show("p-feat")};
 })();
 
