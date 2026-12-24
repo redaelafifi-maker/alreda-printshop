@@ -121,6 +121,7 @@ details[open] summary:after{content:" ▴"}
 .steps li .tx{flex:1;padding-top:6px}
 .res{background:#0f766e;color:#fff;border-radius:14px;padding:12px 14px;font-size:16.5px;font-weight:700;line-height:1.55;margin-top:10px}
 .warn{background:#fef2f2;border:2px solid #fecaca;color:#991b1b;border-radius:14px;padding:12px;font-size:15.5px;line-height:1.6;margin-top:10px}
+.fnote{background:#f8fafc;border:1px dashed #cbd5e1;color:#475569;border-radius:12px;padding:11px 12px;font-size:15px;line-height:1.6;margin:4px 0 10px;text-align:center}
 
 </style>
 </head>
@@ -251,6 +252,7 @@ details[open] summary:after{content:" ▴"}
 <section id="p-feat">
  <div class="fhint">كل ميزة ليها كارت. دوس على الكارت تطلعلك الخطوات بالترتيب. لو لقيت مكتوب جانبها «(غير مؤكد)» يبقى اسم الخطوة ممكن يختلف شوية على شاشتك.</div>
  <div id="featList"></div>
+ <p class="fnote">كل ميزة تحت تقدر تحفظها مرة واحدة كبرنامج، وبعدها تبقى بضغطة.</p>
 </section>
 
 <section id="p-featstep">
@@ -750,6 +752,14 @@ $("ipEdit").onclick=function(){show("p-calc");$("setDet").open=true;setTimeout(f
 
 /* ================= ميزات المكنة ================= */
 var FEATURES=[
+ {icon:"⭐",name:"حفظ إعداداتك كبرنامج بضغطة (Program / برنامج)",benefit:"تظبط الإعدادات مرة واحدة وتحفظها «برنامج»، وبعدها أي حد يدوس عليه مرة واحدة ويدوس Start.",
+  result:"مثال: ورق A4 عادي، زوم 100%، أبيض وأسود، وش واحد، دمج مقفول.",
+  unc:"شكل شاشة الحفظ غير مؤكد.",
+  steps:["من الشاشة الرئيسية دوس «نسخ» (Copy).",
+         "ظبّط الإعدادات من التابات اللي تحت: إعداد سريع / تنظيم وورق وتشطيب / لون وجودة صورة / تخطيط وتحرير / إعداد متقدم (نوع الأصل ومقاسه، الورق، الزوم، اللون، وش وضهر، الدمج).",
+         "دوس تاب «برنامج» (Program) — آخر تاب على يمين شريط التبويبات — أو أيقونة «برنامج» في الصف السفلي من الشاشة الرئيسية.",
+         "احفظ الإعداد باسم.",
+         "بعد كده أي حد يدوس على البرنامج مرة واحدة، الإعدادات كلها ترجع زي ما هي، وبعدها دوس «Start»."]},
  {icon:"💳",name:"تصوير البطاقة 9 نسخ على A4",benefit:"بطاقة واحدة تطلع 9 نسخ على ورقة A4 واحدة (3×3).",
   result:"النتيجة: 9 كروت في الورقة.",
   steps:["دوس «نسخ».",
