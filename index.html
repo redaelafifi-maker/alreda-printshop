@@ -25,6 +25,8 @@ input.txt{direction:rtl}
 .seg button{flex:1;font-size:19px;padding:14px 4px;border:2px solid #cbd9d6;background:#fff;border-radius:12px;font-family:inherit;color:#10231f}
 .seg button.on{background:#0f766e;color:#fff;border-color:#0f766e;font-weight:700}
 .seg button.col.on{background:#be185d;border-color:#be185d}
+.seg button.pho.on{background:#7c3aed;border-color:#7c3aed}
+.seg.off{opacity:.45;pointer-events:none}
 .stepper{display:flex;gap:8px;align-items:center}
 .stepper button{width:64px;height:58px;font-size:30px;border:0;border-radius:12px;background:#d7ece8;color:#0f766e;font-family:inherit}
 .stepper input{flex:1}
@@ -228,8 +230,9 @@ input.q:focus{outline:none;border-color:#0f766e}
  <div class="card">
   <label>عدد الصفحات</label>
   <div class="stepper"><button data-s="pages" data-d="-1">−</button><input type="number" id="pages" inputmode="numeric" min="1" value="1"><button data-s="pages" data-d="1">+</button></div>
+  <div class="note">لو وش وضهر: كل ورقة فيها صفحتين (38 صفحة = 19 ورقة).</div>
   <label>النوع</label>
-  <div class="seg" id="segColor"><button data-v="bw" class="on">أبيض وأسود</button><button data-v="col" class="col">ملوّن</button></div>
+  <div class="seg" id="segColor"><button data-v="bw" class="on">أبيض وأسود</button><button data-v="col" class="col">ألوان</button><button data-v="pho" class="pho">صورة كاملة</button></div>
   <label>الوجه</label>
   <div class="seg" id="segSide"><button data-v="1" class="on">وجه واحد</button><button data-v="2">وجهين</button></div>
   <label>عدد النسخ</label>
@@ -255,12 +258,14 @@ input.q:focus{outline:none;border-color:#0f766e}
    <label>آي بي الماكينة</label>
    <input type="text" id="sIp" placeholder="192.168.8.184" autocapitalize="off" autocomplete="off">
    <div class="note">تلاقيه في الماكينة: System Menu ← Network Status.</div>
-   <label style="margin-top:12px">الأسعار (ج للصفحة)</label>
+   <label style="margin-top:12px">السعر (جنيه) — أبيض وأسود / ألوان، وش واحد أو وش وضهر</label>
+   <div class="note" style="margin:-2px 0 6px">السعر للورقة المطبوعة مش للصفحة. الوش وضهر بيتحسب بالورقة (صفحتين = ورقة).</div>
    <div class="grid2">
-    <div><label>أبيض وأسود - وجه</label><input type="number" id="pbw1" step="0.25" inputmode="decimal"></div>
-    <div><label>أبيض وأسود - وجهين</label><input type="number" id="pbw2" step="0.25" inputmode="decimal"></div>
-    <div><label>ملوّن - وجه</label><input type="number" id="pcol1" step="0.25" inputmode="decimal"></div>
-    <div><label>ملوّن - وجهين</label><input type="number" id="pcol2" step="0.25" inputmode="decimal"></div>
+    <div><label>أبيض وأسود - وش واحد (للورقة)</label><input type="number" id="pbw1" step="0.25" inputmode="decimal"></div>
+    <div><label>أبيض وأسود - وش وضهر (للورقة)</label><input type="number" id="pbw2" step="0.25" inputmode="decimal"></div>
+    <div><label>ألوان - وش واحد (للورقة)</label><input type="number" id="pcol1" step="0.25" inputmode="decimal"></div>
+    <div><label>ألوان - وش وضهر (للورقة)</label><input type="number" id="pcol2" step="0.25" inputmode="decimal"></div>
+    <div><label>صورة كاملة ألوان (للورقة)</label><input type="number" id="ppho" step="0.25" inputmode="decimal"></div>
    </div>
    <button class="btn" id="saveSet">حفظ الإعدادات</button>
   </details>
@@ -349,7 +354,7 @@ input.q:focus{outline:none;border-color:#0f766e}
 var $=function(id){return document.getElementById(id)};
 var $$=function(sel,r){return Array.prototype.slice.call((r||document).querySelectorAll(sel))};
 var KEY_S="printshop.settings.v1",KEY_L="printshop.log.v1";
-var DEF={name:"الرضا",ip:"192.168.8.184",bw1:1,bw2:0.75,col1:5,col2:4};
+var DEF={name:"الرضا",ip:"192.168.8.184",bw1:1,bw2:1,col1:3,col2:3,pho:4};
 var A4W=1240,A4H=1754;   /* 150 dpi A4 */
 
 function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
@@ -705,13 +710,15 @@ $("btnPrint").onclick=function(){
 var st={color:"bw",side:"1"};
 function n(v){v=parseFloat(v);return isFinite(v)&&v>0?v:0}
 function money(x){x=Math.round(x*100)/100;return (x%1?x.toFixed(2):String(x))+" ج"}
-function price(){return S[st.color+st.side]}
+function price(){if(st.color==="pho")return S.pho;return S[st.color+st.side]}
+function sheetsOf(p){return st.color==="pho"?p:(st.side==="2"?Math.ceil(p/2):p)}
 function calc(){
  var p=Math.floor(n($("pages").value)),q=Math.floor(n($("qty").value));
- var t=p*q*price();
+ var sh=sheetsOf(p),t=sh*q*price();
  $("calcTotal").textContent=money(t);
- $("calcDesc").textContent=p+" صفحة × "+q+" نسخة × "+price()+" ج";
- return {pages:p,qty:q,total:t};
+ $("calcDesc").textContent=sh+" ورقة × "+q+" نسخة × "+price()+" ج";
+ $("segSide").classList.toggle("off",st.color==="pho");
+ return {pages:p,qty:q,sheets:sh,total:t};
 }
 function seg(id,key){
  var b=$$("#"+id+" button");
@@ -744,7 +751,7 @@ function renderLog(){
 $("confirmJob").onclick=function(){
  var c=calc();
  if(!c.pages||!c.qty||!c.total){toast("اكتب عدد الصفحات");return}
- var desc=(st.color==="bw"?"أبيض وأسود":"ملوّن")+" - "+(st.side==="1"?"وجه":"وجهين")+" - "+c.pages+" ص × "+c.qty;
+ var desc=(st.color==="bw"?"أبيض وأسود":(st.color==="pho"?"صورة كاملة":"ألوان"))+" - "+(st.color==="pho"?"ورقة":(st.side==="1"?"وش واحد":"وش وضهر"))+" - "+c.sheets+" ورقة × "+c.qty;
  L.push({ts:Date.now(),desc:desc,total:c.total});save(KEY_L,L);renderLog();
  toast("اتحفظ ✔ "+money(c.total));
  $("pages").value=1;$("qty").value=1;calc();
@@ -768,12 +775,12 @@ function applySettings(){
 }
 function fillSet(){
  $("sName").value=S.name;$("sIp").value=S.ip;
- ["bw1","bw2","col1","col2"].forEach(function(k){$("p"+k).value=S[k]});
+ ["bw1","bw2","col1","col2","pho"].forEach(function(k){$("p"+k).value=S[k]});
 }
 $("saveSet").onclick=function(){
  S.name=$("sName").value.trim()||DEF.name;
  S.ip=$("sIp").value.trim();
- ["bw1","bw2","col1","col2"].forEach(function(k){
+ ["bw1","bw2","col1","col2","pho"].forEach(function(k){
   var v=parseFloat($("p"+k).value);S[k]=isFinite(v)&&v>=0?v:DEF[k];
  });
  save(KEY_S,S);fillSet();applySettings();calc();toast("اتحفظت ✔");
